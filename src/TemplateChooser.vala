@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /**
      * "New from Template": a list of starting points, each with a title and a one-line description.
      * The app adds its entries (the first is the default) and awaits `choose`, which returns the id of

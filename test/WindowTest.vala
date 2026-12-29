@@ -1,10 +1,10 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 // The document lifecycle and the application skeleton, driven through a stand-in app on a private session bus.
-using OculusCraft;
+using OrbylisCraft;
 
 string root;
 TestApp app;
@@ -169,12 +169,12 @@ class TestDoc : DocumentWindow {
     }
 }
 
-class TestApp : OculusCraft.Application {
+class TestApp : OrbylisCraft.Application {
     public int configured = 0;
     public GenericArray<TestDoc> made = new GenericArray<TestDoc> ();
 
     public TestApp () {
-        base ("com.oculusdesktop.craft.Test", "Start a new document");
+        base ("org.orbylis.craft.Test", "Start a new document");
     }
 
     protected override AppWindow create_window () {

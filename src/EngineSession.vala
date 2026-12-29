@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /**
      * The base of an app's async facade over its Rust engine. The engine session is not thread-safe, and layout,
      * recalculation or rasterising can take long enough to freeze the UI, so one dedicated `Worker` thread

@@ -1,10 +1,10 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /** A MyThes thesaurus (the format LibreOffice uses) found on the system, read through libmythes. */
-public class OculusCraft.Thesaurus : Object {
+public class OrbylisCraft.Thesaurus : Object {
     /** One meaning of a word: its part of speech and the synonyms for it. */
     public class Sense : Object {
         public string pos { get; set; default = ""; }
@@ -36,7 +36,7 @@ public class OculusCraft.Thesaurus : Object {
 
     private static string[] search_dirs () {
         string[] dirs = {};
-        var override = Environment.get_variable ("OCULUS_CRAFT_MYTHES_DIR");
+        var override = Environment.get_variable ("ORBYLIS_CRAFT_MYTHES_DIR");
         if (override != null) {
             dirs += override;
         }

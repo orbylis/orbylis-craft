@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /**
      * The font family drop-down: the families the display offers (or a list the app sets), searchable, with
      * a way to show a family the picker does not list because it came with the document.

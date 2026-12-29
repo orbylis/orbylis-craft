@@ -4,8 +4,8 @@
 //! Each bridge makes it a C type under its own prefix with [`image_exports!`]:
 //!
 //! ```ignore
-//! pub type QeImage = oculus_craft_ffi::image::Image;
-//! oculus_craft_ffi::image_exports!(QeImage, width: qe_image_width, height: qe_image_height, stride: qe_image_stride,
+//! pub type QeImage = orbylis_craft_ffi::image::Image;
+//! orbylis_craft_ffi::image_exports!(QeImage, width: qe_image_width, height: qe_image_height, stride: qe_image_stride,
 //!     pixels: qe_image_pixels, len: qe_image_len, revision: qe_image_revision, free: qe_image_free);
 //! ```
 

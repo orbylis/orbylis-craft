@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /**
      * Retained GSK render nodes, keyed by what they draw and stamped with the revision they were built from.
      * A widget that paints something costly to describe (a chart, a sparkline, a block of laid-out text) builds

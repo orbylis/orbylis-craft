@@ -1,5 +1,5 @@
 project(
-    'oculus-craft',
+    'orbylis-craft',
     'vala', 'c', 'cpp',
     version: '0.1.0',
     license: 'GPL-3.0-or-later',
@@ -10,7 +10,7 @@ project(
 api_version = '1'
 
 # Strings here use the application's default text domain (dgettext (null, …)), so each app's own catalog translates them.
-add_project_arguments('-DGETTEXT_PACKAGE="oculus-craft"', language: 'c')
+add_project_arguments('-DGETTEXT_PACKAGE="orbylis-craft"', language: 'c')
 
 deps = [
     dependency('glib-2.0'),
@@ -59,8 +59,8 @@ sources = files(
     'src/Application.vala',
 )
 
-liboculuscraft = library(
-    'oculuscraft',
+liborbyliscraft = library(
+    'orbyliscraft',
     sources,
     dependencies: deps + [meson.get_compiler('cpp').find_library('mythes-1.2')],
     link_whole: thesaurus_lib,
@@ -68,28 +68,28 @@ liboculuscraft = library(
     vala_args: ['--pkg', 'craft-thesaurus'],
     version: '1.0.0',
     soversion: api_version,
-    vala_header: 'oculuscraft.h',
-    vala_vapi: 'oculuscraft-@0@.vapi'.format(api_version),
-    vala_gir: 'OculusCraft-@0@.gir'.format(api_version),
+    vala_header: 'orbyliscraft.h',
+    vala_vapi: 'orbyliscraft-@0@.vapi'.format(api_version),
+    vala_gir: 'OrbylisCraft-@0@.gir'.format(api_version),
     install: true,
-    install_dir: [true, get_option('includedir') / 'oculuscraft-@0@'.format(api_version), get_option('datadir') / 'vala' / 'vapi', true],
+    install_dir: [true, get_option('includedir') / 'orbyliscraft-@0@'.format(api_version), get_option('datadir') / 'vala' / 'vapi', true],
 )
 
 import('pkgconfig').generate(
-    liboculuscraft,
-    name: 'oculuscraft-@0@'.format(api_version),
-    description: 'Shared GTK4 and Granite code for the Oculus Desktop office applications',
-    subdirs: 'oculuscraft-@0@'.format(api_version),
+    liborbyliscraft,
+    name: 'orbyliscraft-@0@'.format(api_version),
+    description: 'Shared GTK4 and Granite code for the Orbylis Desktop office applications',
+    subdirs: 'orbyliscraft-@0@'.format(api_version),
     requires: ['gtk4', 'granite-9', 'marble-9', 'json-glib-1.0', 'poppler-glib', 'libadwaita-1'],
 )
 
 # For use as a meson subproject (see the consuming apps' meson.build):
-#   craft = subproject('oculus-craft')
-#   add_project_arguments('--vapidir', craft.get_variable('oculuscraft_vapidir'), '--pkg', 'oculuscraft-1', language: 'vala')
+#   craft = subproject('orbylis-craft')
+#   add_project_arguments('--vapidir', craft.get_variable('orbyliscraft_vapidir'), '--pkg', 'orbyliscraft-1', language: 'vala')
 # The generated vapi lives in this build directory, and the library is linked through the dependency.
-oculuscraft_vapidir = meson.current_build_dir()
-oculuscraft_dep = declare_dependency(
-    link_with: liboculuscraft,
+orbyliscraft_vapidir = meson.current_build_dir()
+orbyliscraft_dep = declare_dependency(
+    link_with: liborbyliscraft,
     include_directories: include_directories('.'),
     dependencies: deps,
 )
@@ -115,7 +115,7 @@ test('raster', raster_test)
 toolkit_test = executable(
     'test-toolkit',
     'test/ToolkitTest.vala',
-    link_with: liboculuscraft,
+    link_with: liborbyliscraft,
     include_directories: include_directories('.'),
     dependencies: deps,
     build_by_default: false,
@@ -127,7 +127,7 @@ widgets_test = executable(
     'test-widgets',
     'test/Support.vala',
     'test/WidgetsTest.vala',
-    link_with: liboculuscraft,
+    link_with: liborbyliscraft,
     include_directories: include_directories('.'),
     dependencies: deps,
     build_by_default: false,
@@ -140,7 +140,7 @@ window_test = executable(
     'test-window',
     'test/Support.vala',
     'test/WindowTest.vala',
-    link_with: liboculuscraft,
+    link_with: liborbyliscraft,
     include_directories: include_directories('.'),
     dependencies: deps,
     build_by_default: false,
@@ -152,7 +152,7 @@ test('window', window_test, timeout: 120, is_parallel: false)
 thesaurus_test = executable(
     'test-thesaurus',
     'test/ThesaurusTest.vala',
-    link_with: liboculuscraft,
+    link_with: liborbyliscraft,
     include_directories: include_directories('.'),
     dependencies: deps,
     build_by_default: false,

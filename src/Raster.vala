@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /** A rendered raster as a GPU-uploadable texture, and the document revision it shows. */
     public class Rendered : Object {
         public Gdk.Texture texture { get; set; }

@@ -1,11 +1,11 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 // The tile/thumbnail cache is pure logic: no display needed.
 void test_evicts_the_oldest () {
-    var cache = new OculusCraft.LruCache<string> (100);
+    var cache = new OrbylisCraft.LruCache<string> (100);
     cache.put ("a", "A", 40);
     cache.put ("b", "B", 40);
     cache.put ("c", "C", 40);   // 120 > 100: "a" goes
@@ -16,7 +16,7 @@ void test_evicts_the_oldest () {
 }
 
 void test_lookup_marks_as_used () {
-    var cache = new OculusCraft.LruCache<string> (100);
+    var cache = new OrbylisCraft.LruCache<string> (100);
     cache.put ("a", "A", 40);
     cache.put ("b", "B", 40);
     assert_cmpstr (cache.lookup ("a"), CompareOperator.EQ, "A");   // "b" is now the oldest
@@ -26,7 +26,7 @@ void test_lookup_marks_as_used () {
 }
 
 void test_peek_does_not_mark_as_used () {
-    var cache = new OculusCraft.LruCache<string> (100);
+    var cache = new OrbylisCraft.LruCache<string> (100);
     cache.put ("a", "A", 40);
     cache.put ("b", "B", 40);
     assert_cmpstr (cache.peek ("a"), CompareOperator.EQ, "A");   // "a" is still the oldest
@@ -37,7 +37,7 @@ void test_peek_does_not_mark_as_used () {
 }
 
 void test_replace_and_oversize () {
-    var cache = new OculusCraft.LruCache<string> (50);
+    var cache = new OrbylisCraft.LruCache<string> (50);
     cache.put ("a", "A", 30);
     cache.put ("a", "A2", 10);
     assert_cmpint ((int) cache.size, CompareOperator.EQ, 10);
@@ -49,7 +49,7 @@ void test_replace_and_oversize () {
 }
 
 void test_stale_revisions_are_dropped () {
-    var cache = new OculusCraft.LruCache<string> (1000);
+    var cache = new OrbylisCraft.LruCache<string> (1000);
     cache.put ("old", "1", 10, 3);
     cache.put ("new", "2", 10, 5);
     cache.drop_older_than (5);
@@ -62,7 +62,7 @@ void test_stale_revisions_are_dropped () {
 }
 
 void test_node_cache_keeps_current_nodes_only () {
-    var cache = new OculusCraft.NodeCache (2);
+    var cache = new OrbylisCraft.NodeCache (2);
     var red = new Gsk.ColorNode (Gdk.RGBA () { red = 1, green = 0, blue = 0, alpha = 1 }, Graphene.Rect ().init (0, 0, 10, 10));
     cache.put ("a", red, 5);
     assert_true (cache.get_node ("a", 5) == red);
@@ -78,17 +78,17 @@ void test_node_cache_keeps_current_nodes_only () {
 void test_paths_cover_their_shapes () {
     Graphene.Rect bounds;
     // A pie wedge for a quarter turn from 12 o'clock to 3 o'clock around (50, 50), radius 40.
-    assert_true (OculusCraft.Paths.wedge (50, 50, 40, 0, 0, Math.PI / 2).get_bounds (out bounds));
+    assert_true (OrbylisCraft.Paths.wedge (50, 50, 40, 0, 0, Math.PI / 2).get_bounds (out bounds));
     assert_cmpfloat_with_epsilon (bounds.origin.x, 50, 0.5);
     assert_cmpfloat_with_epsilon (bounds.origin.y, 10, 0.5);
     assert_cmpfloat_with_epsilon (bounds.size.width, 40, 0.5);
     assert_cmpfloat_with_epsilon (bounds.size.height, 40, 0.5);
     // A half ring.
-    assert_true (OculusCraft.Paths.wedge (50, 50, 40, 20, 0, Math.PI).get_bounds (out bounds));
+    assert_true (OrbylisCraft.Paths.wedge (50, 50, 40, 20, 0, Math.PI).get_bounds (out bounds));
     assert_cmpfloat_with_epsilon (bounds.size.width, 40, 0.5);
-    assert_true (OculusCraft.Paths.circle (10, 10, 5).get_bounds (out bounds));
+    assert_true (OrbylisCraft.Paths.circle (10, 10, 5).get_bounds (out bounds));
     assert_cmpfloat_with_epsilon (bounds.size.width, 10, 0.01);
-    assert_true (OculusCraft.Paths.polyline ({ 0, 0, 10, 0, 10, 20 }, true).get_bounds (out bounds));
+    assert_true (OrbylisCraft.Paths.polyline ({ 0, 0, 10, 0, 10, 20 }, true).get_bounds (out bounds));
     assert_cmpint ((int) bounds.size.width, CompareOperator.EQ, 10);
     assert_cmpint ((int) bounds.size.height, CompareOperator.EQ, 20);
 }

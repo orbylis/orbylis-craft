@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /**
      * Synonyms of a word; picking one emits `chosen` and closes the dialog. The application finds the word and does
      * the replacing. With several words (the text of a cell) a list above the synonyms picks which one.

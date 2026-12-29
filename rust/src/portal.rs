@@ -106,7 +106,7 @@ mod tests {
 
     #[test]
     fn write_into_replaces_and_creates() {
-        let dir = std::env::temp_dir().join(format!("oculus-craft-ffi-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("orbylis-craft-ffi-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let f = dir.join("f");
         write_into(&f, b"one").unwrap();
@@ -117,17 +117,17 @@ mod tests {
 
     #[test]
     fn staged_write_copies_the_made_file_and_cleans_up() {
-        let dir = std::env::temp_dir().join(format!("oculus-craft-staged-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("orbylis-craft-staged-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let target = dir.join("doc.txt");
-        let seen = staged_write(&target, "oculus-craft-test", |m| m, |staged| {
+        let seen = staged_write(&target, "orbylis-craft-test", |m| m, |staged| {
             std::fs::write(staged, b"made").map_err(|e| e.to_string())?;
             Ok(staged.to_path_buf())
         })
         .unwrap();
         assert_eq!(std::fs::read(&target).unwrap(), b"made");
         assert!(!seen.exists());
-        let failed = staged_write(&target, "oculus-craft-test", |m| m, |_| Err::<(), _>("nope".to_owned()));
+        let failed = staged_write(&target, "orbylis-craft-test", |m| m, |_| Err::<(), _>("nope".to_owned()));
         assert_eq!(failed.unwrap_err(), "nope");
         assert_eq!(std::fs::read(&target).unwrap(), b"made");
         std::fs::remove_dir_all(&dir).unwrap();

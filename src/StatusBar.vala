@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /**
      * The strip under a document: an expanding start widget (a message, the sheet tabs), any extra widgets, then
      * the zoom control. Apps keep the content, this keeps the layout and the zoom group.

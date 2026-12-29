@@ -1,11 +1,11 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /**
-     * The document lifecycle every Oculus Office window shares: title with an unsaved bullet, the
+     * The document lifecycle every Orbylis Office window shares: title with an unsaved bullet, the
      * logout inhibitor, recent files, autosave and recovery, the unsaved-changes question on open and
      * close, Save / Save As (with a warning when a format loses something), PDF export, print and the
      * error dialogs. An app subclasses it and supplies the engine-specific hooks below; everything
@@ -804,10 +804,10 @@ namespace OculusCraft {
                 logo_icon_name = icon_name,
                 version = version,
                 comments = comments,
-                website = "https://oculusdesktop.com/",
-                copyright = "© 2026 Oculus Desktop Project",
+                website = "https://orbylis.org/",
+                copyright = "© 2026 Orbylis Desktop Project",
                 license_type = Gtk.License.GPL_3_0,
-                authors = { "Oculus Desktop Project" },
+                authors = { "Orbylis Desktop Project" },
                 translator_credits = GLib.dgettext (null, N_ ("translator-credits"))
             };
             if (credit_title != null && credits != null) {

@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft.Paths {
+namespace OrbylisCraft.Paths {
     private const double ARC_STEP = Math.PI / 48.0;
 
     /** A line through `xy` (x0, y0, x1, y1, ...), closed into a polygon if `close`. */

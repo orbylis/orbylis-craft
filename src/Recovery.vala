@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /**
      * Crash recovery. While a document has unsaved changes a window keeps a copy of it, and a small
      * description of it, under the app's data folder. A clean save or close removes both; whatever is

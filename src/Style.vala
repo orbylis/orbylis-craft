@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft.Style {
+namespace OrbylisCraft.Style {
     /** The app's header bar colour, for `AppWindow`. */
     internal Marble.Brand? current_brand = null;
 

@@ -1,11 +1,11 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 // Printing: the engine writes the document as a PDF, and GTK prints its pages as vectors through poppler. In a
 // sandbox the print dialog and the job go through the print portal.
-namespace OculusCraft.Printing {
+namespace OrbylisCraft.Printing {
     /**
      * Prints the PDF at `pdf_path`, then deletes it. The caller has the engine write it (to a file from
      * `temp_path`) because only the app knows how. `app` names the custom paper size, `what` the thing

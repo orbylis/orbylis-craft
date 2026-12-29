@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /**
      * The skeleton both apps share: `--new-document`, the quit and new-document actions, choosing a window
      * for a request from outside, offering recovery once the first window is placed, and opening several

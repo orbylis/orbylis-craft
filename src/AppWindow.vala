@@ -1,11 +1,11 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /**
-     * What `OculusCraft.Application` needs from an app's main window. One document per window: a window
+     * What `OrbylisCraft.Application` needs from an app's main window. One document per window: a window
      * still on its welcome screen is "blank" and is reused for the next New or Open.
      */
     public abstract class AppWindow : Gtk.ApplicationWindow {

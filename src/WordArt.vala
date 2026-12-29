@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /** One entry of an app's WordArt gallery: how it looks in the preview, and the id the engine knows it by. */
     public class WordArtStyle : Object {
         public string id { get; construct; }

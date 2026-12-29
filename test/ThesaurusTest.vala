@@ -1,10 +1,10 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 // The thesaurus data reader and its dialog, over a two-word thesaurus of the test's own.
-using OculusCraft;
+using OrbylisCraft;
 
 private string mythes_dir = null;
 
@@ -18,11 +18,11 @@ void mythes_up (void* fixture) {
     } catch (FileError e) {
         error ("%s", e.message);
     }
-    Environment.set_variable ("OCULUS_CRAFT_MYTHES_DIR", mythes_dir, true);
+    Environment.set_variable ("ORBYLIS_CRAFT_MYTHES_DIR", mythes_dir, true);
 }
 
 void mythes_down (void* fixture) {
-    Environment.unset_variable ("OCULUS_CRAFT_MYTHES_DIR");
+    Environment.unset_variable ("ORBYLIS_CRAFT_MYTHES_DIR");
     FileUtils.unlink (Path.build_filename (mythes_dir, "th_en_US_v2.dat"));
     FileUtils.unlink (Path.build_filename (mythes_dir, "th_en_US_v2.idx"));
     DirUtils.remove (mythes_dir);

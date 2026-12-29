@@ -1,10 +1,10 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 // Dialogs, the template and WordArt choosers, the formatting controls, styles and printing, on a real display.
-using OculusCraft;
+using OrbylisCraft;
 
 string root;
 
@@ -65,7 +65,7 @@ void test_alert_dialog () {
 }
 
 void test_panel_and_form () {
-    var app = new Gtk.Application ("com.oculusdesktop.craft.FormTest", ApplicationFlags.NON_UNIQUE);
+    var app = new Gtk.Application ("org.orbylis.craft.FormTest", ApplicationFlags.NON_UNIQUE);
     try {
         app.register ();
     } catch (Error e) {
@@ -73,7 +73,7 @@ void test_panel_and_form () {
     }
     GLib.Application.set_default (app);
     app.set_accels_for_action ("win.save", { "<Control>s" });
-    assert_true (OculusCraft.Application.accel_tooltip ("win.save", "Save").contains ("Ctrl"));
+    assert_true (OrbylisCraft.Application.accel_tooltip ("win.save", "Save").contains ("Ctrl"));
 
     var form = new Form ();
     form.section ("File");

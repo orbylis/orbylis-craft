@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace OculusCraft {
+namespace OrbylisCraft {
     /** The toggles next to the search field. */
     public struct FindOptions {
         public bool match_case;
@@ -36,7 +36,7 @@ namespace OculusCraft {
     }
 
     /**
-     * Find and Replace in a bar above the content. One for every Oculus Office app: an app implements
+     * Find and Replace in a bar above the content. One for every Orbylis Office app: an app implements
      * `FindProvider` and puts the bar in its layout; `win.find` calls `show_bar`.
      */
     public class FindBar : Gtk.Box {

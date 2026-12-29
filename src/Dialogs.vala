@@ -1,11 +1,11 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 // Shared by Quill and Cellmere. Dialogs the elementary way: Granite.MessageDialog for questions and Granite.Dialog for forms,
 // so they follow the system stylesheet instead of looking like libadwaita sheets.
-namespace OculusCraft {
+namespace OrbylisCraft {
     public enum Appearance { DEFAULT, SUGGESTED, DESTRUCTIVE }
 
     internal Gtk.Window? window_of (Gtk.Widget? widget) {

@@ -15,7 +15,7 @@
 """
 import json, os, socket, struct, subprocess, sys, time, zlib
 
-# The workspace holding oculus-craft and the apps; builds are staged under <workspace>/.build/qa/stage.
+# The workspace holding orbylis-craft and the apps; builds are staged under <workspace>/.build/qa/stage.
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 QA = ROOT + "/.build/qa"
 # A private bus with no service activation: nothing of the desktop's gets started on it.
@@ -74,7 +74,7 @@ def app_env(app, home):
         "GDK_BACKEND": "wayland", "GSK_RENDERER": "vulkan", "GDK_DEBUG": "no-portals",
         "GTK_A11Y": "none", "NO_AT_BRIDGE": "1",
     })
-    return env, "%s/bin/com.oculusdesktop.%s" % (stage, app)
+    return env, "%s/bin/org.orbylis.%s" % (stage, app)
 
 
 def serve(name, app):
